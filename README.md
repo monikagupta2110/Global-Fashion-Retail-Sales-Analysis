@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-This project focuses on analyzing global fashion retail data using MySQL to uncover business insights related to revenue trends, product performance, customer behavior, store operations, employee performance, and discount strategies.
+This project focuses on analyzing global fashion retail data using MySQL to uncover business insights related to revenue trends, product performance, customer purchasing behavior, store operations, employee performance, and discount strategies.
 
-The project involves relational data modelling, database analysis, and writing SQL queries to transform raw retail data into meaningful business insights that support data-driven decision-making.
+The project involves relational data modelling, SQL query development, and business-driven analysis to transform raw retail data into meaningful insights that support data-driven decision-making.
 
 ## Business Problem
 
@@ -12,16 +12,17 @@ Retail businesses generate large volumes of data across sales transactions, prod
 
 Analyzing these interconnected datasets is essential for understanding revenue performance, identifying top-performing products and customers, evaluating store performance, and assessing discount strategies.
 
-This project uses SQL to explore retail business data and answer key business questions through structured queries and relational data analysis.
+This project uses MySQL to explore retail business data and answer key business questions through structured SQL queries and relational data analysis.
 
 ## Project Objectives
 
-- Analyze overall revenue trends and sales performance.
+- Analyze overall revenue and transaction performance.
 - Identify top-performing products and product categories.
-- Explore customer purchasing patterns and behavior.
+- Examine monthly sales and revenue trends.
+- Explore customer purchasing patterns and revenue contribution.
 - Evaluate store-level performance.
-- Analyze employee-related business performance.
-- Examine discount strategies and their relationship with sales.
+- Analyze employee-associated sales performance.
+- Investigate discount strategies and their relationship with sales.
 - Develop a relational data model to organize interconnected retail datasets.
 - Generate actionable business insights using SQL.
 
@@ -34,78 +35,201 @@ This project uses SQL to explore retail business data and answer key business qu
 
 ## SQL Concepts & Techniques
 
-The project uses the following SQL concepts:
+The project applies the following SQL concepts:
 
 - Database creation and table management
 - Primary keys and foreign key relationships
 - Entity Relationship (ER) diagram
-- INNER JOIN, LEFT JOIN and other joins
-- Aggregate functions (SUM, AVG, COUNT, MIN, MAX)
-- GROUP BY and HAVING
+- INNER JOIN and relational joins
+- Aggregate functions (SUM, AVG, COUNT)
+- GROUP BY and ORDER BY
 - Subqueries
-- Business-oriented analytical queries
+- Date functions (DATE_FORMAT)
+- Sorting and ranking using ORDER BY and LIMIT
+- Multi-table joins for business analysis
 
-## Key Analysis Areas
+## Key Performance Indicators (KPIs)
 
-### 1. Revenue Analysis
-- Explore revenue trends and overall sales performance.
-- Analyze revenue patterns across the retail business.
+The overall transaction analysis returned the following results:
 
-### 2. Product Performance Analysis
-- Identify top-performing products.
-- Evaluate product-level sales performance.
+| Metric | Result |
+|---|---:|
+| Total Transaction Records | 186,968 |
+| Total Revenue | 10,395,362.00 |
+| Average Revenue per Record | 55.60 |
 
-### 3. Customer Analysis
-- Explore customer purchasing behavior.
-- Identify customers contributing to business performance.
+**Revenue Calculation:**
 
-### 4. Store Performance Analysis
-- Analyze performance across different retail stores.
-- Compare store-level business performance.
+`SUM(Quantity * Unit_Price)`
 
-### 5. Employee Analysis
-- Explore employee-related business data.
-- Analyze employee performance dimensions.
+**Average Revenue Calculation:**
 
-### 6. Discount Strategy Analysis
-- Examine discount strategies.
-- Explore how promotional discounts relate to retail sales performance.
+`Total Revenue / COUNT(*)`
 
-## Database Design
+## Business Analysis & Key Findings
 
-The project includes an Entity Relationship (ER) diagram and relational data modelling to represent relationships between different retail entities.
+### 1. Overall Revenue Performance
 
-**ER Diagram:** To be added.
+- Analyzed 186,968 transaction records.
+- Generated total revenue of 10,395,362.00.
+- Average revenue per transaction record was 55.60.
 
-## Key Business Insights
+### 2. Monthly Sales Trend Analysis
 
-The SQL analysis focuses on identifying:
+Analyzed monthly transaction volumes and revenue using SQL date functions and aggregation.
 
-- Revenue trends and business performance patterns.
-- Top-performing products and customers.
-- Differences in store-level performance.
-- Employee-related performance patterns.
-- Opportunities to evaluate discount strategies.
+| Month (2023) | Transactions | Revenue |
+|---|---:|---:|
+| February | 7,437 | 303,696.00 |
+| March | 19,376 | 1,095,838.00 |
+| April | 14,275 | 861,026.50 |
+| May | 16,656 | 956,567.00 |
+| June | 9,212 | 551,452.50 |
+| July | 12,963 | 701,398.50 |
+| August | 7,580 | 414,931.00 |
+| September | 26,621 | 1,543,514.50 |
+| October | 19,429 | 1,085,435.00 |
+| November | 15,024 | 884,002.50 |
+| December | 20,897 | 1,253,488.00 |
 
-Detailed findings and supporting query results will be documented alongside the SQL analysis.
+**Key Finding:**
+- September recorded the highest revenue among the displayed months at 1,543,514.50, supported by 26,621 transaction records.
+- February recorded the lowest revenue among the displayed months at 303,696.00.
+
+### 3. Product Performance Analysis
+
+Identified the top five products based on total revenue.
+
+| Product ID | Product | Revenue |
+|---|---|---:|
+| 69 | Men's Blazer With Lapel Details | 2,151.00 |
+| 112 | Knitting And Long Skirt Set Set | 1,553.50 |
+| 17 | Classic Men's Blazer Of Tailoring | 1,464.00 |
+| 324 | Luxurious White Nylon With Zipper | 1,426.00 |
+| 142 | Stripped Green Polyester With Loop | 1,382.00 |
+
+**Key Finding:**
+Men's Blazer With Lapel Details ranked first among the displayed products, generating 2,151.00 in revenue.
+
+### 4. Product Category Analysis
+
+Compared total revenue across product categories.
+
+| Product Category | Total Revenue |
+|---|---:|
+| Feminine | 56,272.50 |
+| Masculine | 53,083.50 |
+| Children | 12,031.50 |
+
+**Key Findings:**
+- Feminine products generated the highest category revenue of 56,272.50.
+- Masculine products followed with 53,083.50.
+- Children's products recorded 12,031.50.
+
+### 5. Product Profitability Analysis
+
+Calculated product-level profit using production cost and quantity.
+
+**Profit Calculation:**
+
+`SUM((Unit_Price - Production_Cost) * Quantity)`
+
+Top five products by calculated profit:
+
+| Product ID | Product | Total Profit |
+|---|---|---:|
+| 69 | Men's Blazer With Lapel Details | 1,728.60 |
+| 142 | Stripped Green Polyester With Loop | 1,112.96 |
+| 324 | Luxurious White Nylon With Zipper | 980.22 |
+| 17 | Classic Men's Blazer Of Tailoring | 851.85 |
+| 79 | Striking Beige Cotton With Pockets | 846.15 |
+
+**Key Finding:**
+Men's Blazer With Lapel Details ranked first in both revenue and calculated product profit among the displayed top-five results.
+
+### 6. Store Performance Analysis
+
+Analyzed store-level revenue and transaction volume.
+
+| Store | Location | Revenue | Transactions |
+|---|---|---:|---:|
+| Store New York | New York, United States | 10,395,362.00 | 186,968 |
+
+**Key Finding:**
+The store-level query returned Store New York with 10,395,362.00 in revenue across 186,968 transaction records.
+
+### 7. Customer Revenue Analysis
+
+Identified the top five customers based on total revenue.
+
+| Customer | Invoices | Total Revenue |
+|---|---:|---:|
+| Kathleen Cross | 13 | 1,961.50 |
+| Valerie Palmer | 8 | 1,774.00 |
+| Nancy Thomas | 8 | 1,746.00 |
+| Jason Kidd | 5 | 1,708.50 |
+| Shawn Singh | 2 | 1,684.50 |
+
+**Key Finding:**
+Kathleen Cross ranked first among the displayed customers, with 13 invoices and 1,961.50 in total revenue.
+
+### 8. Employee Performance Analysis
+
+Analyzed employee-associated revenue and invoice counts.
+
+Top five employees based on total revenue:
+
+| Employee | Total Invoices | Total Revenue |
+|---|---:|---:|
+| Kevin Dawson | 14,786 | 1,175,187.50 |
+| Regina Nelson | 14,764 | 1,168,383.50 |
+| Edward Hicks | 14,823 | 1,161,835.00 |
+| Melissa Wilson | 14,689 | 1,161,552.50 |
+| Jeffery Carlson | 14,747 | 1,154,131.00 |
+
+**Key Finding:**
+Kevin Dawson recorded the highest employee-associated revenue among the displayed results, at 1,175,187.50.
+
+### 9. Discount Strategy Analysis
+
+Analyzed revenue and invoice volume across different discount percentages.
+
+| Discount | Invoices | Reported Revenue |
+|---|---:|---:|
+| 45% | 7,304 | 17,838,887.50 |
+| 25% | 4,158 | 10,467,780.00 |
+| 35% | 5,158 | 9,589,035.00 |
+| 40% | 3,545 | 7,263,216.00 |
+| 20% | 3,659 | 6,499,260.00 |
+| 50% | 2,846 | 1,187,897.50 |
+| 60% | 686 | 310,102.50 |
+
+**Key Findings:**
+- The 45% discount group recorded the highest reported revenue of 17,838,887.50.
+- The 60% discount group recorded the lowest reported revenue of 310,102.50.
+- The 45% discount group also had the highest invoice count among the displayed discount groups.
+
+**Analytical Note:** The reported discount-level revenue values exceed the overall revenue KPI. These results require reconciliation of the discount join logic and revenue calculation before drawing definitive conclusions about discount effectiveness.
 
 ## Business Recommendations
 
-The analysis can support retail decision-making by helping businesses:
+Based on the analytical areas explored:
 
-- Identify products contributing strongly to revenue.
-- Understand customer purchasing patterns.
-- Evaluate store performance and identify improvement opportunities.
-- Review employee performance metrics.
-- Assess discount strategies to support better promotional decisions.
-
+- **Product Strategy:** Focus on products generating strong revenue and profit while monitoring product-level profitability.
+- **Category Planning:** Evaluate the performance of Feminine and Masculine categories to identify growth opportunities.
+- **Sales Planning:** Use monthly revenue trends to support inventory and sales planning.
+- **Customer Strategy:** Study high-value customer purchasing patterns to improve retention.
+- **Employee Analysis:** Evaluate employee-associated sales metrics to understand sales distribution.
+- **Discount Optimization:** Validate discount-level revenue calculations before making promotional decisions.
 
 ## Conclusion
 
-This project demonstrates the application of MySQL and relational database concepts to real-world retail business analysis.
+This project demonstrates the application of MySQL and relational database concepts to retail business analysis.
 
-By working with interconnected datasets and applying SQL techniques such as joins, aggregations, and subqueries, the project translates raw retail data into meaningful business insights and supports data-driven decision-making.
+By analyzing interconnected retail datasets and applying SQL techniques such as joins, aggregations, date functions, and multi-table queries, the project explores revenue trends, product profitability, customer contribution, employee-associated sales, and discount performance.
+
+The analysis translates raw retail data into structured business findings and demonstrates how SQL can support data-driven decision-making.
 
 ---
 
-**Project Category:** SQL Analytics | Retail Analytics | Data Analysis | MySQL
+**Project Category:** SQL Analytics | Retail Analytics | MySQL | Data Analysis
